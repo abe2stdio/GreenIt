@@ -1,0 +1,6 @@
+{
+  "name": "Canopy — Green Infrastructure Access",
+  "description": "Interactive urban planning dashboard analyzing neighborhood green space access, operating hours, facility capacity, and recycling equity gaps with real-time scenario modeling.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

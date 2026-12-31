@@ -1,0 +1,170 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-subtle: var(--bg-surface-subtle);
+  --color-surface-hover: var(--bg-surface-hover);
+  --color-line: var(--border-line);
+  --color-line-strong: var(--border-line-strong);
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-brand: var(--accent-brand);
+  --color-brand-hover: var(--accent-brand-hover);
+  --color-brand-soft: var(--accent-brand-soft);
+  --color-brand-ink: var(--accent-brand-ink);
+}
+
+:root {
+  color-scheme: light;
+  --bg-canvas: #F4F6F5;
+  --bg-surface: #FFFFFF;
+  --bg-surface-subtle: #EDF1EF;
+  --bg-surface-hover: #E7ECEA;
+  --border-line: #DFE5E2;
+  --border-line-strong: #C6D0CB;
+  --text-primary: #0D1915;
+  --text-secondary: #394A44;
+  --text-muted: #5F716A;
+  --accent-brand: #0D6B4F;
+  --accent-brand-hover: #09533D;
+  --accent-brand-soft: #E6F2EE;
+  --accent-brand-ink: #0B5941;
+  --chart-grid: #E6ECE9;
+  --chart-axis: #5F716A;
+  --chart-baseline: #8B9A94;
+  --water-fill: #DCE9EE;
+  --water-stroke: #BDD4DE;
+  --road-stroke: #CBD5D0;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-canvas: #0A110E;
+  --bg-surface: #111A17;
+  --bg-surface-subtle: #18231F;
+  --bg-surface-hover: #1E2C27;
+  --border-line: #21302B;
+  --border-line-strong: #31453E;
+  --text-primary: #EDF3F0;
+  --text-secondary: #B4C2BC;
+  --text-muted: #7F938B;
+  --accent-brand: #2BB686;
+  --accent-brand-hover: #3BC797;
+  --accent-brand-soft: #142B23;
+  --accent-brand-ink: #64D3AC;
+  --chart-grid: #1E2C27;
+  --chart-axis: #7F938B;
+  --chart-baseline: #53665E;
+  --water-fill: #13252C;
+  --water-stroke: #1F3C47;
+  --road-stroke: #22322C;
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom precision range input */
+input[type="range"].planning-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--border-line-strong);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].planning-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--bg-surface);
+  border: 2px solid var(--accent-brand);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), background-color 140ms ease;
+}
+
+input[type="range"].planning-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  background: var(--accent-brand-soft);
+}
+
+input[type="range"].planning-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-brand) 25%, transparent);
+}
+
+input[type="range"].planning-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--bg-surface);
+  border: 2px solid var(--accent-brand);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-line-strong);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0d1915 !important;
+  }
+  .print-full {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+}
